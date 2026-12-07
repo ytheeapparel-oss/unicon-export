@@ -22,7 +22,6 @@ const CONSOLIDATED_EXPORT_HUB_KEYS = new Set([
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.uniconleather.com";
-  const lastModifiedDate = new Date("2026-11-23T00:00:00.000Z");
 
   const internationalHreflang = {
     "en": `${baseUrl}`,
@@ -46,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 1.0,
       alternates: {
@@ -153,13 +151,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // Product buying information and guides updated on 23 November 2026.
-  const buyerContentUpdated = new Date("2026-11-23T00:00:00.000Z");
+  // Last-modified timestamps are omitted until individual content update dates are tracked.
   const guideRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/guides`,
-      lastModified: buyerContentUpdated,
-      changeFrequency: "weekly",
+        changeFrequency: "weekly",
       priority: 0.85,
     },
     ...[
