@@ -53,91 +53,76 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/products`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/private-label`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/craftsmanship`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/leather-quality-sourcing-guide`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/cost-calculator`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/leather-sourcing-india-vs-china-vietnam-italy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/sustainability`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/export`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/compliance`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/catalogue-request`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/cookie-policy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -146,8 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Category Hub Routes (High-intent B2B SEO Landing Pages)
   const categoryRoutes: MetadataRoute.Sitemap = PRODUCT_CATEGORIES.map((cat) => ({
     url: `${baseUrl}/products/${cat.slug}`,
-    lastModified: lastModifiedDate,
-    changeFrequency: "weekly",
+      changeFrequency: "weekly",
     priority: 0.9,
   }));
 
@@ -155,7 +139,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const guideRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/guides`,
-        changeFrequency: "weekly",
+      changeFrequency: "weekly",
       priority: 0.85,
     },
     ...[
@@ -164,7 +148,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "leather-bag-moq-explained",
     ].map((slug) => ({
       url: `${baseUrl}/guides/${slug}`,
-      lastModified: buyerContentUpdated,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
@@ -173,8 +156,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Product routes
   const productRoutes: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
-    lastModified: buyerContentUpdated,
-    changeFrequency: "weekly",
+      changeFrequency: "weekly",
     priority: 0.85,
   }));
 
@@ -183,7 +165,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((pillar) => !CONSOLIDATED_PILLAR_SLUGS.has(pillar.slug))
     .map((pillar) => ({
       url: pillar.canonicalUrl,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     }));
@@ -191,8 +172,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dedicated International Market Gateways with reciprocal hreflang annotations
   const internationalRoutes: MetadataRoute.Sitemap = Object.values(INTERNATIONAL_MARKETS).map((m) => ({
     url: `${baseUrl}${m.path}`,
-    lastModified: lastModifiedDate,
-    changeFrequency: "weekly",
+      changeFrequency: "weekly",
     priority: 0.9,
     alternates: {
       languages: internationalHreflang,
@@ -204,7 +184,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((hub) => !CONSOLIDATED_EXPORT_HUB_KEYS.has(`${hub.region}/${hub.slug}`))
     .map((hub) => ({
       url: `${baseUrl}/export/${hub.region}/${hub.slug}`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.85,
     }));
