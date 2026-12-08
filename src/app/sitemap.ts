@@ -23,33 +23,12 @@ const CONSOLIDATED_EXPORT_HUB_KEYS = new Set([
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.uniconleather.com";
 
-  const internationalHreflang = {
-    "en": `${baseUrl}`,
-    "en-US": `${baseUrl}/en-us`,
-    "en-CA": `${baseUrl}/en-ca`,
-    "en-GB": `${baseUrl}/en-gb`,
-    "en-AU": `${baseUrl}/en-au`,
-    "de-DE": `${baseUrl}/de`,
-    "fr-FR": `${baseUrl}/fr`,
-    "it-IT": `${baseUrl}/it`,
-    "es-ES": `${baseUrl}/es`,
-    "ar-AE": `${baseUrl}/ar`,
-    "ja-JP": `${baseUrl}/ja`,
-    "nl-NL": `${baseUrl}/nl`,
-    "sv-SE": `${baseUrl}/sv`,
-    "ko-KR": `${baseUrl}/ko`,
-    "x-default": `${baseUrl}`,
-  };
-
   // Core static routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       changeFrequency: "weekly",
       priority: 1.0,
-      alternates: {
-        languages: internationalHreflang,
-      },
     },
     {
       url: `${baseUrl}/about`,
@@ -169,14 +148,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }));
 
-  // Dedicated International Market Gateways with reciprocal hreflang annotations
+  // Country/market gateways are standalone regional landing pages, not translations
+  // of the global homepage. Keep them self-canonical without cross-linking unrelated
+  // pages as hreflang alternates.
   const internationalRoutes: MetadataRoute.Sitemap = Object.values(INTERNATIONAL_MARKETS).map((m) => ({
     url: `${baseUrl}${m.path}`,
-      changeFrequency: "weekly",
+    changeFrequency: "weekly",
     priority: 0.9,
-    alternates: {
-      languages: internationalHreflang,
-    },
   }));
 
   // Programmatic International Export Hubs (excluding consolidated 301-redirected routes)
