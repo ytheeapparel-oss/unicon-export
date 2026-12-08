@@ -32,7 +32,13 @@ export default function robots(): MetadataRoute.Robots {
           "Slurp",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: [
+          "/api/",
+          "/admin/",
+          "/client-techpacks/",
+          "/internal-specs/",
+          "/confidential-cad/",
+        ],
       },
       // 3. User-Triggered AI Retrieval Agents (real-time citations when a user prompts an AI assistant)
       {
@@ -46,7 +52,13 @@ export default function robots(): MetadataRoute.Robots {
           "Pinterestbot",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: [
+          "/api/",
+          "/admin/",
+          "/client-techpacks/",
+          "/internal-specs/",
+          "/confidential-cad/",
+        ],
       },
       // 4. Foundation Model Training Crawlers (separated from search/retrieval so policy can be managed independently)
       {
@@ -58,7 +70,13 @@ export default function robots(): MetadataRoute.Robots {
           "CCBot",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: [
+          "/api/",
+          "/admin/",
+          "/client-techpacks/",
+          "/internal-specs/",
+          "/confidential-cad/",
+        ],
       },
     ],
     sitemap: [
