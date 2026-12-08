@@ -55,32 +55,15 @@ export const metadata: Metadata = {
   keywords: ["Genuine Leather Bags Manufacturer in India","Leather Handbag Manufacturer in India","Leather Bags Exporter from India","Private Label Leather Bags Manufacturer","OEM Leather Bags Manufacturer India","Custom Leather Bags Manufacturer","Wholesale Leather Bags Supplier India","Leather Tote Bag Manufacturer India","Leather Backpack Manufacturer India","Leather Goods Manufacturer Kolkata"],
   alternates: {
     canonical: "https://www.uniconleather.com",
-    languages: {
-      "en": "https://www.uniconleather.com",
-      "en-US": "https://www.uniconleather.com/en-us",
-      "en-CA": "https://www.uniconleather.com/en-ca",
-      "en-GB": "https://www.uniconleather.com/en-gb",
-      "en-AU": "https://www.uniconleather.com/en-au",
-      "de-DE": "https://www.uniconleather.com/de",
-      "fr-FR": "https://www.uniconleather.com/fr",
-      "it-IT": "https://www.uniconleather.com/it",
-      "es-ES": "https://www.uniconleather.com/es",
-      "ar-AE": "https://www.uniconleather.com/ar",
-      "ja-JP": "https://www.uniconleather.com/ja",
-      "nl-NL": "https://www.uniconleather.com/nl",
-      "sv-SE": "https://www.uniconleather.com/sv",
-      "ko-KR": "https://www.uniconleather.com/ko",
-      "x-default": "https://www.uniconleather.com",
-    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://www.uniconleather.com",
     siteName: "UNICON LEATHER",
-    title: "UNICON LEATHER | Custom Leather Goods & Bags Manufacturer India",
+    title: "Leather Bags Manufacturer in India | OEM & Private Label – Unicon Leather",
     description:
-      "Direct cut-and-sew OEM/ODM leather goods manufacturer in India for US, UK & European brands. Handbags, RFID wallets, belts & jackets crafted from LWG-audited partner hides.",
+      "Unicon Leather develops genuine leather handbags, totes, backpacks and custom bags for international brands through OEM, ODM and private-label manufacturing in India.",
     images: [
       {
         url: "https://www.uniconleather.com/images/home-hero-leather.jpg",
