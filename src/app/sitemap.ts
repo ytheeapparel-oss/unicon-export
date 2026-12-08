@@ -22,124 +22,86 @@ const CONSOLIDATED_EXPORT_HUB_KEYS = new Set([
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.uniconleather.com";
-  const lastModifiedDate = new Date("2026-11-23T00:00:00.000Z");
-
-  const internationalHreflang = {
-    "en": `${baseUrl}`,
-    "en-US": `${baseUrl}/en-us`,
-    "en-CA": `${baseUrl}/en-ca`,
-    "en-GB": `${baseUrl}/en-gb`,
-    "en-AU": `${baseUrl}/en-au`,
-    "de-DE": `${baseUrl}/de`,
-    "fr-FR": `${baseUrl}/fr`,
-    "it-IT": `${baseUrl}/it`,
-    "es-ES": `${baseUrl}/es`,
-    "ar-AE": `${baseUrl}/ar`,
-    "ja-JP": `${baseUrl}/ja`,
-    "nl-NL": `${baseUrl}/nl`,
-    "sv-SE": `${baseUrl}/sv`,
-    "ko-KR": `${baseUrl}/ko`,
-    "x-default": `${baseUrl}`,
-  };
 
   // Core static routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 1.0,
-      alternates: {
-        languages: internationalHreflang,
-      },
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/products`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/private-label`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/craftsmanship`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/leather-quality-sourcing-guide`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/cost-calculator`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/leather-sourcing-india-vs-china-vietnam-italy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/sustainability`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/export`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/compliance`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/catalogue-request`,
-      lastModified: lastModifiedDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/cookie-policy`,
-      lastModified: lastModifiedDate,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -148,17 +110,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Category Hub Routes (High-intent B2B SEO Landing Pages)
   const categoryRoutes: MetadataRoute.Sitemap = PRODUCT_CATEGORIES.map((cat) => ({
     url: `${baseUrl}/products/${cat.slug}`,
-    lastModified: lastModifiedDate,
-    changeFrequency: "weekly",
+      changeFrequency: "weekly",
     priority: 0.9,
   }));
 
-  // Product buying information and guides updated on 23 November 2026.
-  const buyerContentUpdated = new Date("2026-11-23T00:00:00.000Z");
+  // Last-modified timestamps are omitted until individual content update dates are tracked.
   const guideRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/guides`,
-      lastModified: buyerContentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -168,7 +127,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "leather-bag-moq-explained",
     ].map((slug) => ({
       url: `${baseUrl}/guides/${slug}`,
-      lastModified: buyerContentUpdated,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
@@ -177,8 +135,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Product routes
   const productRoutes: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
-    lastModified: buyerContentUpdated,
-    changeFrequency: "weekly",
+      changeFrequency: "weekly",
     priority: 0.85,
   }));
 
@@ -187,20 +144,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((pillar) => !CONSOLIDATED_PILLAR_SLUGS.has(pillar.slug))
     .map((pillar) => ({
       url: pillar.canonicalUrl,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.9,
     }));
 
-  // Dedicated International Market Gateways with reciprocal hreflang annotations
+  // Country/market gateways are standalone regional landing pages, not translations
+  // of the global homepage. Keep them self-canonical without cross-linking unrelated
+  // pages as hreflang alternates.
   const internationalRoutes: MetadataRoute.Sitemap = Object.values(INTERNATIONAL_MARKETS).map((m) => ({
     url: `${baseUrl}${m.path}`,
-    lastModified: lastModifiedDate,
     changeFrequency: "weekly",
     priority: 0.9,
-    alternates: {
-      languages: internationalHreflang,
-    },
   }));
 
   // Programmatic International Export Hubs (excluding consolidated 301-redirected routes)
@@ -208,7 +162,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((hub) => !CONSOLIDATED_EXPORT_HUB_KEYS.has(`${hub.region}/${hub.slug}`))
     .map((hub) => ({
       url: `${baseUrl}/export/${hub.region}/${hub.slug}`,
-      lastModified: lastModifiedDate,
       changeFrequency: "weekly",
       priority: 0.85,
     }));
