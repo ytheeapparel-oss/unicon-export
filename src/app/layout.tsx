@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     ],
     url: "https://www.uniconleather.com",
     siteName: "UNICON LEATHER",
-    title: "UNICON LEATHER | Custom Leather Goods & Bags Manufacturer India",
+    title: "Leather Bags Manufacturer in India | OEM & Private Label – Unicon Leather",
     description:
-      "Direct cut-and-sew OEM/ODM leather goods manufacturer in India for US, UK & European brands. Handbags, RFID wallets, belts & jackets crafted from LWG-audited partner hides.",
+      "Unicon Leather develops genuine leather handbags, totes, backpacks and custom bags for international brands through OEM, ODM and private-label manufacturing in India.",
     images: [
       {
         url: "https://www.uniconleather.com/images/home-hero-leather.jpg",
