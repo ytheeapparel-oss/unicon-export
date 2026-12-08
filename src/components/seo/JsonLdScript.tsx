@@ -352,45 +352,6 @@ export function generateProductSchema(product: {
   moq?: string;
   sampleLeadTime?: string;
 }) {
-  const catLower = product.category.toLowerCase();
-  let lowPrice = "18.50";
-  let highPrice = "58.00";
-  let minQty = 50;
-
-  if (catLower.includes("wallet") || catLower.includes("cardholder")) {
-    lowPrice = "4.80";
-    highPrice = "13.50";
-    minQty = 100;
-  } else if (catLower.includes("belt")) {
-    lowPrice = "5.50";
-    highPrice = "14.50";
-    minQty = 100;
-  } else if (catLower.includes("jacket")) {
-    lowPrice = "48.00";
-    highPrice = "105.00";
-    minQty = 50;
-  } else if (catLower.includes("travel") || catLower.includes("duffel")) {
-    lowPrice = "38.00";
-    highPrice = "75.00";
-    minQty = 50;
-  } else if (catLower.includes("laptop") || catLower.includes("business") || catLower.includes("briefcase")) {
-    lowPrice = "28.00";
-    highPrice = "58.00";
-    minQty = 50;
-  } else if (catLower.includes("backpack")) {
-    lowPrice = "26.00";
-    highPrice = "54.00";
-    minQty = 50;
-  } else if (catLower.includes("tote")) {
-    lowPrice = "18.50";
-    highPrice = "38.00";
-    minQty = 50;
-  } else if (catLower.includes("handbag")) {
-    lowPrice = "22.00";
-    highPrice = "48.00";
-    minQty = 50;
-  }
-
   return {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -418,38 +379,16 @@ export function generateProductSchema(product: {
       name: "UNICON LEATHER",
     },
     category: product.category,
-    offers: {
-      "@type": "AggregateOffer",
-      url: `https://www.uniconleather.com/products/${product.slug}`,
-      priceCurrency: "USD",
-      lowPrice,
-      highPrice,
-      offerCount: "3",
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      priceValidUntil: "2027-12-31",
-      eligibleQuantity: {
-        "@type": "QuantitativeValue",
-        minValue: minQty,
-        unitCode: "C62",
-        unitText: "pieces",
-      },
-      seller: {
-        "@type": "Organization",
-        "@id": "https://www.uniconleather.com/#organization",
-        name: "Unicon Leather Goods Export Private Limited",
-      },
-    },
     additionalProperty: [
       {
         "@type": "PropertyValue",
         name: "Minimum Order Quantity (MOQ)",
-        value: product.moq || "50–100 units per style",
+        value: product.moq || "Confirm per product and buyer specification",
       },
       {
         "@type": "PropertyValue",
         name: "Prototype Sample Lead Time",
-        value: product.sampleLeadTime || "7 to 12 business days",
+        value: product.sampleLeadTime || "Confirm against the approved sample brief",
       },
       {
         "@type": "PropertyValue",
