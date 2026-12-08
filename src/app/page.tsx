@@ -49,9 +49,10 @@ import {
 import { generateB2BProductSpecsSchema } from "@/components/seo/B2BManufacturingSpecs";
 
 export const metadata: Metadata = {
-  title: "UNICON LEATHER | Custom Leather Goods & Bags Manufacturer India",
+  title: "Leather Bags Manufacturer in India | OEM & Private Label – Unicon Leather",
   description:
-    "OEM & private-label leather goods manufacturer in India for US, UK & EU brands. Handbags, wallets, belts & jackets, 50-pc trial MOQ, LWG hides, REACH & Prop 65.",
+    "Unicon Leather is a leather bags manufacturer and exporter in India, developing genuine leather handbags, totes and backpacks for OEM, custom and private-label brands.",
+  keywords: ["Genuine Leather Bags Manufacturer in India","Leather Handbag Manufacturer in India","Leather Bags Exporter from India","Private Label Leather Bags Manufacturer","OEM Leather Bags Manufacturer India","Custom Leather Bags Manufacturer","Wholesale Leather Bags Supplier India","Leather Tote Bag Manufacturer India","Leather Backpack Manufacturer India","Leather Goods Manufacturer Kolkata"],
   alternates: {
     canonical: "https://www.uniconleather.com",
     languages: {
@@ -1501,6 +1502,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* SEARCH-FOCUSED LEATHER BAG MANUFACTURING OVERVIEW */}
+      <section id="leather-bag-manufacturing" aria-labelledby="leather-bag-manufacturing-heading" className="w-full bg-[#FAF8F5] py-16 sm:py-24 border-y border-charcoal/10">
+        <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="max-w-4xl mx-auto text-center space-y-4 mb-12">
+            <span className="text-cognac uppercase tracking-[0.2em] text-xs font-mono font-medium block">Leather Bag Manufacturing &amp; Export</span>
+            <h2 id="leather-bag-manufacturing-heading" className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-charcoal tracking-tight">Leather Bags Manufacturer in India for Global Brands</h2>
+            <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed">UNICON LEATHER supports international brands, retailers and sourcing teams with genuine leather bag development, OEM production and private-label manufacturing from India. Buyers can discuss handbags, totes, backpacks and other leather goods based on their designs, technical specifications, material preferences and order requirements. Product scope, available materials, minimum quantities, testing and delivery schedules are confirmed against each project before an order is accepted.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Genuine Leather Bags Manufacturer in India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Developing genuine-leather bags for brands and sourcing teams, with material and finish options selected for each approved product brief.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Leather Handbag Manufacturer in India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Custom handbags designed around your silhouette, dimensions, leather selection, lining, hardware and branding requirements.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Leather Bags Exporter from India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Export-oriented coordination for international buyers, including product specifications, packing details and agreed shipping terms.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Private Label Leather Bags Manufacturer</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Private-label development with your brand identity, logo application, labels, packaging and approved production specifications.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">OEM Leather Bags Manufacturer India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">OEM production based on buyer-provided designs, tech packs, samples, drawings and agreed quality benchmarks.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Custom Leather Bags Manufacturer</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Custom bag development covering patterns, construction, leather, colours, trims and functional details.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Wholesale Leather Bags Supplier India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Bulk supply discussions for retailers, distributors and established brands, subject to product scope and order quantities.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Leather Tote Bag Manufacturer India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Tote bag development with options for handles, compartments, closures, reinforcements and interior organisation.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Leather Backpack Manufacturer India</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Backpack development with options for straps, padding, laptop compartments, pockets and hardware.</p>
+            </article>
+            <article className="bg-white border border-charcoal/10 p-5 sm:p-6 space-y-2">
+              <h3 className="font-serif text-lg font-medium text-charcoal">Leather Goods Manufacturer Kolkata</h3>
+              <p className="text-sm text-charcoal-600 leading-relaxed">Unicon Leather serves buyers seeking leather goods manufacturing in Kolkata, India, with export enquiries coordinated for international markets.</p>
+            </article>
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/products" className="text-sm font-semibold text-cognac underline underline-offset-4 hover:text-charcoal">Explore leather bags and product categories</Link>
+          </div>
+        </div>
+      </section>
       {/* 7.5 INTERNATIONAL B2B SOURCING FAQ (GOOGLE FAQ RICH SNIPPET INDEXED) */}
       <section className="w-full bg-[#FAF8F5] py-16 sm:py-24 border-y border-charcoal/10">
         <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
