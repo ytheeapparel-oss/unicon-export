@@ -44,12 +44,13 @@ import {
   JsonLdScript,
   generateFaqSchema,
   generateProductSchema,
-  generateB2BServiceSchema,
 } from "@/components/seo/JsonLdScript";
 import { generateB2BProductSpecsSchema } from "@/components/seo/B2BManufacturingSpecs";
 
 export const metadata: Metadata = {
-  title: "UNICON LEATHER | Custom Leather Goods & Bags Manufacturer India",
+  title: {
+    absolute: "UNICON LEATHER | Custom Leather Goods & Bags Manufacturer India",
+  },
   description:
     "OEM & private-label leather goods manufacturer in India for US, UK & EU brands. Handbags, wallets, belts & jackets, 50-pc trial MOQ, LWG hides, REACH & Prop 65.",
   alternates: {

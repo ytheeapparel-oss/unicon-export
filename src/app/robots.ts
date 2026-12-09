@@ -1,5 +1,13 @@
 import { MetadataRoute } from "next";
 
+const DISALLOW_PATHS = [
+  "/api/",
+  "/admin/",
+  "/client-techpacks/",
+  "/internal-specs/",
+  "/confidential-cad/",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -7,13 +15,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/client-techpacks/",
-          "/internal-specs/",
-          "/confidential-cad/",
-        ],
+        disallow: DISALLOW_PATHS,
       },
       // 2. Search Discovery & AI Search Indexing Crawlers
       // (OpenAI OAI-SearchBot, Anthropic Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot)
@@ -32,7 +34,7 @@ export default function robots(): MetadataRoute.Robots {
           "Slurp",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: DISALLOW_PATHS,
       },
       // 3. User-Triggered AI Retrieval Agents (real-time citations when a user prompts an AI assistant)
       {
@@ -46,7 +48,7 @@ export default function robots(): MetadataRoute.Robots {
           "Pinterestbot",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: DISALLOW_PATHS,
       },
       // 4. Foundation Model Training Crawlers (separated from search/retrieval so policy can be managed independently)
       {
@@ -58,12 +60,9 @@ export default function robots(): MetadataRoute.Robots {
           "CCBot",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: DISALLOW_PATHS,
       },
     ],
-    sitemap: [
-      "https://www.uniconleather.com/sitemap.xml",
-      "https://www.uniconleather.com/sitemap_index.xml",
-    ],
+    sitemap: "https://www.uniconleather.com/sitemap.xml",
   };
 }

@@ -9,10 +9,6 @@ export async function GET() {
     <loc>https://www.uniconleather.com/sitemap.xml</loc>
     <lastmod>2026-11-23T00:00:00.000Z</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>https://www.uniconleather.com/pages-sitemap.xml</loc>
-    <lastmod>2026-11-23T00:00:00.000Z</lastmod>
-  </sitemap>
 </sitemapindex>`;
 
   return new NextResponse(xml, {
