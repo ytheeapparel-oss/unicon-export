@@ -66,17 +66,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 2. Check if slug matches a Product
   const product = PRODUCTS.find((p) => p.slug === slug);
   if (product) {
-    const sourcingTitles: Record<string, string> = {
-      "amber-pull-up-leather-tote": "Leather Shopper Tote Manufacturer | Private Label",
-      "republic-compass-leather-passport-case": "Leather Passport Wallet Manufacturer | Custom Logo",
-      "artisan-compass-leather-wallets": "Leather Pocket Wallet Manufacturer | Private Label",
-      "vintage-heritage-leather-weekender-duffel": "Leather Weekender Bag Manufacturer | OEM",
-      "soho-executive-leather-briefcase": "Leather Briefcase Manufacturer | Private Label"
-};
-    const title = sourcingTitles[product.slug] || `${product.name} | Custom Manufacturer & Wholesale`;
-    const description = sourcingTitles[product.slug]
-      ? `Custom ${product.category.toLowerCase()} made in India. MOQ: ${product.moq}. Choose leather, logo and packaging. Request a sample or export quote.`
-      : `${product.shortDescription} Custom OEM/ODM manufacturing, MOQ ${product.moq}, LWG partner tannery leather, batch EU REACH & CA Prop 65 testable. Direct Indian export factory.`;
+    const sourcingMeta: Record<string, { title: string; description: string }> = {
+      "amber-pull-up-leather-tote": {
+        title: "Leather Shopper Tote Manufacturer | Private Label",
+        description: `Custom full-grain pull-up leather shopper tote made in India. MOQ: ${product.moq}. Choose hide finish, debossed logo & packaging. Request a sample quote.`,
+      },
+      "republic-compass-leather-passport-case": {
+        title: "Leather Passport Wallet Manufacturer | Custom Logo",
+        description: `Custom RFID leather passport case and travel organizer made in India. MOQ: ${product.moq}. Choose leather, custom logo & gift box. Request an export quote.`,
+      },
+      "artisan-compass-leather-wallets": {
+        title: "Leather Pocket Wallet Manufacturer | Private Label",
+        description: `Custom bifold & pocket leather wallets made in India. MOQ: ${product.moq}. Select full-grain leather, RFID lining, logo & packaging. Request a sample quote.`,
+      },
+      "vintage-heritage-leather-weekender-duffel": {
+        title: "Leather Weekender Bag Manufacturer | OEM",
+        description: `Custom full-grain leather weekender duffel bag made in India. MOQ: ${product.moq}. Choose tannage, solid brass hardware & private-label branding.`,
+      },
+      "soho-executive-leather-briefcase": {
+        title: "Leather Briefcase Manufacturer | Private Label",
+        description: `Custom executive leather laptop briefcase made in India. MOQ: ${product.moq}. Choose calfskin grain, brass hardware & custom branding. Request an OEM quote.`,
+      },
+    };
+    const title = sourcingMeta[product.slug]?.title || `${product.name} | Custom Manufacturer & Wholesale`;
+    const description =
+      sourcingMeta[product.slug]?.description ||
+      `${product.shortDescription} MOQ: ${product.moq}. LWG partner tannery hides, EU REACH & CA Prop 65 testable.`;
     const url = `https://www.uniconleather.com/products/${product.slug}`;
     const imageUrl = product.images[0].startsWith("http")
       ? product.images[0]
