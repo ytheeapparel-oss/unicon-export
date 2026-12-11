@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import {
   JsonLdScript,
   generateOrganizationSchema,
@@ -145,19 +146,6 @@ export default function RootLayout({
             __html: `(function(){try{var p=window.location.pathname.split('/')[1]||'';var m={'en-us':'en-US','en-ca':'en-CA','en-gb':'en-GB','en-au':'en-AU','de':'de-DE','fr':'fr-FR','it':'it-IT','es':'es-ES','ar':'ar-AE','ja':'ja-JP','nl':'nl-NL','sv':'sv-SE','ko':'ko-KR'};if(m[p]){document.documentElement.lang=m[p];if(p==='ar'){document.documentElement.dir='rtl';}}}catch(e){}})();`,
           }}
         />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RDCG81M0M5" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'G-RDCG81M0M5');
-            `,
-          }}
-        />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt - AI & LLM Context" />
@@ -174,6 +162,7 @@ export default function RootLayout({
         <main className="flex-1 w-full bg-white">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <GoogleAnalytics />
       </body>
     </html>
   );

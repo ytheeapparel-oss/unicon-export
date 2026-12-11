@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { trackGaEvent } from "@/lib/analytics";
 import { useForm } from "react-hook-form";
 import { Send, UploadCloud, CheckCircle2, AlertCircle, Loader2, MessageCircle, Mail } from "lucide-react";
 import { InquiryFormData } from "@/types";
@@ -184,14 +185,16 @@ function BulkInquiryFormFields({
     setIsSubmitting(false);
 
     if (success) {
-      if (typeof window !== "undefined" && (window as any).gtag) {
-        (window as any).gtag("event", "generate_lead", {
-          event_category: "B2B Sourcing RFQ",
-          event_label: data.inquiryType || inquiryType || "bulk",
-          value: data.requiredQuantity || "100-300",
-          currency: "USD",
-        });
-      }
+      trackGaEvent("generate_lead", {
+        event_category: "B2B Sourcing RFQ",
+        event_label: data.inquiryType || inquiryType || "bulk",
+        inquiry_type: data.inquiryType || inquiryType || "bulk",
+        quantity_tier: data.requiredQuantity || "100-300",
+        product_category: data.productCategory || initialCategory || "General",
+        country: data.country || "Unknown",
+        value: 1,
+        currency: "USD",
+      });
 
       setSubmitSuccess(true);
       reset();

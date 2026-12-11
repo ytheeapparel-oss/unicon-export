@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Product } from "@/types";
 import { PRODUCTS } from "@/data/products";
+import { trackGaEvent } from "@/lib/analytics";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -72,6 +73,12 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const faqSchema = generateFaqSchema(productFaqs);
 
   const handleDownloadSpec = () => {
+    trackGaEvent("download_tech_spec", {
+      event_category: "B2B Product Spec",
+      product_id: product.id,
+      product_name: product.name,
+      product_category: product.category,
+    });
     setDownloadingSpec(true);
     setTimeout(() => {
       setDownloadingSpec(false);
