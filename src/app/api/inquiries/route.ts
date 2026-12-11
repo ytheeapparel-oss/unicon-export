@@ -80,18 +80,23 @@ export async function POST(req: NextRequest) {
       emailError = emailErr?.message;
     }
 
-    // 2. Non-blocking attempt to persist to Supabase (without .select("id") so anon RLS INSERT policy succeeds)
+    // 2. Persist to Supabase (without .select("id") so anon RLS INSERT policy succeeds)
     let dbSaved = false;
+    let dbError: string | undefined;
     try {
       const dbPromise = supabaseAdmin.from("inquiries").insert(payload);
       const timeoutPromise = new Promise<{ error: { message: string } }>((resolve) =>
-        setTimeout(() => resolve({ error: { message: "Supabase timeout (2s)" } }), 2000)
+        setTimeout(() => resolve({ error: { message: "Supabase timeout (5s)" } }), 5000)
       );
       const dbResult = await Promise.race([dbPromise, timeoutPromise]);
       if (!dbResult.error) {
         dbSaved = true;
+      } else {
+        dbError = dbResult.error.message;
+        console.error("[API Inquiries] Supabase insert error:", dbResult.error);
       }
     } catch (dbErr: any) {
+      dbError = dbErr?.message;
       console.warn("[API Inquiries] Supabase skipped (free-tier/offline):", dbErr?.message);
     }
 
@@ -99,7 +104,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error: "Unable to dispatch inquiry at this moment. Please use direct WhatsApp or Email.",
-          details: emailError,
+          details: emailError || dbError,
         },
         { status: 500, headers: CORS_HEADERS }
       );
@@ -112,6 +117,7 @@ export async function POST(req: NextRequest) {
         id: `rfq-${Date.now()}`,
         emailSent,
         dbSaved,
+        ...(dbError ? { dbError } : {}),
       },
       { status: 201, headers: CORS_HEADERS }
     );

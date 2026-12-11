@@ -44,7 +44,7 @@ export function CatalogueRequestForm() {
       }
 
       if (!res.ok) {
-        await supabase.from("catalogue_requests").insert({
+        const { error: sbError } = await supabase.from("catalogue_requests").insert({
           full_name: data.fullName,
           company_name: data.companyName,
           business_email: data.businessEmail,
@@ -52,6 +52,9 @@ export function CatalogueRequestForm() {
           interests: data.interests || [],
           estimated_annual_volume: data.estimatedAnnualVolume || "100–500 units",
         });
+        if (sbError) {
+          console.error("[CatalogueRequestForm] Supabase fallback insert error:", sbError);
+        }
       }
     } catch (error) {
       console.warn("Failed to persist catalogue request to Supabase:", error);

@@ -54,19 +54,37 @@ export async function POST(req: NextRequest) {
       emailError = emailErr?.message;
     }
 
-    // 2. Non-blocking attempt to record in database (without .select("id") so anon RLS INSERT succeeds)
+    // 2. Persist to Supabase (without .select("id") so anon RLS INSERT succeeds)
     let dbSaved = false;
+    let dbError: string | undefined;
     try {
       const dbPromise = supabaseAdmin.from("catalogue_requests").insert(payload);
       const timeoutPromise = new Promise<{ error: { message: string } }>((resolve) =>
-        setTimeout(() => resolve({ error: { message: "Supabase timeout (2s)" } }), 2000)
+        setTimeout(() => resolve({ error: { message: "Supabase timeout (5s)" } }), 5000)
       );
       const dbResult = await Promise.race([dbPromise, timeoutPromise]);
       if (!dbResult.error) {
         dbSaved = true;
+      } else {
+        dbError = dbResult.error.message;
+        console.error("[API Catalogue] Supabase insert error:", dbResult.error);
       }
     } catch (dbErr: any) {
+      dbError = dbErr?.message;
       console.warn("[API Catalogue] Supabase skipped (free-tier/offline):", dbErr?.message);
+    }
+
+    if (!emailSent && !dbSaved) {
+      return NextResponse.json(
+        {
+          success: false,
+          dbSaved,
+          emailSent,
+          error: "Unable to process catalogue request at this moment.",
+          details: emailError || dbError,
+        },
+        { status: 500, headers: CORS_HEADERS }
+      );
     }
 
     return NextResponse.json(
@@ -74,6 +92,7 @@ export async function POST(req: NextRequest) {
         success: true,
         dbSaved,
         emailSent,
+        ...(dbError ? { dbError } : {}),
         message: "Catalogue request processed",
       },
       { status: 201, headers: CORS_HEADERS }

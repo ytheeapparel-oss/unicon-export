@@ -149,7 +149,7 @@ function BulkInquiryFormFields({
         console.warn("[BulkInquiryForm] Email dispatch warning or API error:", respData);
 
         // Save to Supabase so the lead is still recorded in the database
-        await supabase.from("inquiries").insert({
+        const { error: sbError } = await supabase.from("inquiries").insert({
           buyer_name: data.buyerName,
           company_name: data.companyName,
           business_email: data.businessEmail,
@@ -167,7 +167,11 @@ function BulkInquiryFormFields({
           status: "new",
         });
 
-        if (res.ok) {
+        if (sbError) {
+          console.error("[BulkInquiryForm] Supabase fallback insert error:", sbError);
+        }
+
+        if (res.ok || !sbError) {
           success = true;
         } else {
           setSubmitError(
