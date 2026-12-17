@@ -30,11 +30,15 @@ export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
 
-    if (!data.buyerName || !data.businessEmail || !data.companyName) {
+    if (!data || typeof data.buyerName !== "string" || !data.buyerName.trim() || typeof data.companyName !== "string" || !data.companyName.trim() || typeof data.businessEmail !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.businessEmail.trim()) || data.consent !== true) {
       return NextResponse.json(
-        { error: "Missing required fields: buyerName, businessEmail, or companyName" },
+        { error: "Valid buyer name, business email, company name and consent are required" },
         { status: 400, headers: CORS_HEADERS }
       );
+    }
+
+    if (data.attachmentBase64 && (typeof data.attachmentBase64 !== "string" || data.attachmentBase64.length > 4 * 1024 * 1024)) {
+      return NextResponse.json({ error: "Attachment exceeds the 3 MB limit." }, { status: 413, headers: CORS_HEADERS });
     }
 
     const payload = {
@@ -55,7 +59,7 @@ export async function POST(req: NextRequest) {
       status: "new",
     };
 
-    // 1. Dispatch Instant Email Notification to uniconexport@gmail.com FIRST (Guaranteed Delivery)
+    // 1. Attempt email delivery; database storage provides an independent backup.
     let emailSent = false;
     let emailError: string | undefined;
     try {
@@ -69,12 +73,6 @@ export async function POST(req: NextRequest) {
         emailError = adminEmailRes?.error;
       }
 
-      // Auto-confirmation to the buyer if custom domain is configured
-      if (data.businessEmail) {
-        sendBuyerConfirmationEmail({
-          ...payload,
-        }).catch((err) => console.warn("[API Inquiries] Buyer confirmation skipped:", err?.message));
-      }
     } catch (emailErr: any) {
       console.error("[API Inquiries] Email notification error:", emailErr);
       emailError = emailErr?.message;
@@ -104,27 +102,35 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error: "Unable to dispatch inquiry at this moment. Please use direct WhatsApp or Email.",
-          details: emailError || dbError,
+
         },
         { status: 500, headers: CORS_HEADERS }
       );
     }
 
+    if (emailSent || dbSaved) {
+      try {
+        await sendBuyerConfirmationEmail(payload);
+      } catch (err) {
+        console.warn("[API Inquiries] Buyer confirmation skipped");
+      }
+    }
+
     return NextResponse.json(
       {
         success: true,
-        message: "Inquiry received and notification dispatched to uniconexport@gmail.com",
+        message: emailSent ? "Inquiry received and export desk notified" : "Inquiry saved",
         id: `rfq-${Date.now()}`,
         emailSent,
         dbSaved,
-        ...(dbError ? { dbError } : {}),
+
       },
       { status: 201, headers: CORS_HEADERS }
     );
   } catch (err: any) {
     console.error("[API Inquiries] Server error:", err);
     return NextResponse.json(
-      { error: err?.message || "Internal server error" },
+      { error: "Unable to process inquiry." },
       { status: 500, headers: CORS_HEADERS }
     );
   }

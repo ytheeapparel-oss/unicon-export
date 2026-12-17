@@ -6,12 +6,12 @@ import { Download, CheckCircle2, AlertCircle, Loader2, FileText } from "lucide-r
 import { CatalogueRequestFormData } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { supabase } from "@/lib/supabase";
 import { trackGaEvent } from "@/lib/analytics";
 
 export function CatalogueRequestForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [downloadReady, setDownloadReady] = useState(false);
+  const [requestRecorded, setRequestRecorded] = useState(false);
 
   const {
     register,
@@ -21,52 +21,33 @@ export function CatalogueRequestForm() {
     defaultValues: {
       estimatedAnnualVolume: "100–500 units",
       interests: ["Leather Handbags", "Wallets & Cardholders"],
-      consent: true,
+      consent: false,
     },
   });
 
   const onSubmit = async (data: CatalogueRequestFormData) => {
     setIsSubmitting(true);
     try {
-      const requestBody = JSON.stringify(data);
-      let res = await fetch("/api/catalogue", {
+      const res = await fetch("/api/catalogue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: requestBody,
+        body: JSON.stringify(data),
       });
-
-      if (!res.ok && typeof window !== "undefined" && window.location.hostname !== "www.uniconleather.com") {
-        res = await fetch("https://www.uniconleather.com/api/catalogue", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: requestBody,
+      const result = await res.json().catch(() => null);
+      const recorded = res.ok && result?.success === true && (result.emailSent === true || result.dbSaved === true);
+      setRequestRecorded(recorded);
+      if (recorded) {
+        trackGaEvent("catalogue_download_request", {
+          event_category: "B2B Sourcing",
+          event_label: data.estimatedAnnualVolume || "Standard",
+          country_scope: data.country,
+          value: 1,
+          currency: "USD",
         });
       }
-
-      if (!res.ok) {
-        const { error: sbError } = await supabase.from("catalogue_requests").insert({
-          full_name: data.fullName,
-          company_name: data.companyName,
-          business_email: data.businessEmail,
-          country: data.country,
-          interests: data.interests || [],
-          estimated_annual_volume: data.estimatedAnnualVolume || "100–500 units",
-        });
-        if (sbError) {
-          console.error("[CatalogueRequestForm] Supabase fallback insert error:", sbError);
-        }
-      }
-    } catch (error) {
-      console.warn("Failed to persist catalogue request to Supabase:", error);
+    } catch {
+      setRequestRecorded(false);
     }
-
-    trackGaEvent("catalogue_download_request", {
-      event_category: "B2B Sourcing",
-      event_label: data.estimatedAnnualVolume || "Standard",
-      country_scope: data.country,
-      value: 1,
-      currency: "USD",
-    });
 
     setIsSubmitting(false);
     setDownloadReady(true);
@@ -83,7 +64,7 @@ export function CatalogueRequestForm() {
             Your B2B Catalogue is Ready
           </h3>
           <p className="text-xs sm:text-sm text-charcoal-600 max-w-md mx-auto">
-            A digital copy of the UNICON LEATHER Master Export Catalogue & Material Swatch Directory has been emailed. You can also download the PDF directly below.
+            {requestRecorded ? "Your catalogue request has been received." : "We could not confirm your request was received. Please contact uniconexport@gmail.com if you need assistance."} Open the online catalogue below and choose Print / Save as PDF.
           </p>
         </div>
 
@@ -232,11 +213,12 @@ export function CatalogueRequestForm() {
             className="mt-0.5 rounded border-sand text-cognac focus:ring-cognac"
           />
           <span>
-            Send me the digital catalogue and quarterly new collection lookbooks.
+            I agree to be contacted about my catalogue request.
           </span>
         </label>
       </div>
 
+      {errors.consent && <p role="alert" className="text-xs text-red-600">{errors.consent.message}</p>}
       <Button
         type="submit"
         variant="primary"

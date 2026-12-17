@@ -8,7 +8,6 @@ import { Send, UploadCloud, CheckCircle2, AlertCircle, Loader2, MessageCircle, M
 import { InquiryFormData } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { supabase } from "@/lib/supabase";
 import { COMPANY_INFO } from "@/data/company";
 
 interface BulkInquiryFormProps {
@@ -79,7 +78,7 @@ function BulkInquiryFormFields({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [savedDataForFallback, setSavedDataForFallback] = useState<InquiryFormData | null>(null);
   const [attachedFileName, setAttachedFileName] = useState<string | null>(null);
-  const [attachedFileBase64, setAttachedFileBase64] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileSizeWarning, setFileSizeWarning] = useState<string | null>(null);
 
   const {
@@ -97,7 +96,7 @@ function BulkInquiryFormFields({
       targetPriceRange: "Open / Request Factory Quote (EUR € / GBP £ / USD $)",
       expectedDeliveryDate: "Immediate Sampling (5–14 Days) · DDP Door-to-Door",
       customizationRequirements: effectiveProduct ? `Inquiry regarding: ${effectiveProduct}` : "",
-      consent: true,
+      consent: false,
     },
   });
 
@@ -112,77 +111,56 @@ function BulkInquiryFormFields({
     setSubmitError(null);
     let success = false;
 
-    const finalCustomization = attachedFileName
+    const finalCustomization = selectedFile
       ? `${data.customizationRequirements ? `${data.customizationRequirements}\n` : ""}[Attached Tech Pack / Reference File: ${attachedFileName}]`
       : data.customizationRequirements || "";
 
-    const requestBody = JSON.stringify({
-      ...data,
-      customizationRequirements: finalCustomization,
-      inquiryType: data.inquiryType || inquiryType || "bulk",
-      productSlug: data.productSlug || initialProduct || null,
-      attachmentName: attachedFileName,
-      attachmentBase64: attachedFileBase64,
-    });
-
     try {
-      let res = await fetch("/api/inquiries", {
+      // Base64 expands the binary by roughly 33%; cap files at 3 MiB
+      // to leave room for the JSON envelope under Vercel's request limit.
+      const attachmentBase64 = selectedFile
+        ? await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const result = typeof reader.result === "string" ? reader.result : "";
+              const encoded = result.split(",")[1];
+              if (encoded) resolve(encoded);
+              else reject(new Error("Unable to read attachment."));
+            };
+            reader.onerror = () => reject(new Error("Unable to read attachment."));
+            reader.readAsDataURL(selectedFile);
+          })
+        : null;
+
+      const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: requestBody,
+        body: JSON.stringify({
+          ...data,
+          customizationRequirements: finalCustomization,
+          inquiryType: data.inquiryType || inquiryType || "bulk",
+          productSlug: data.productSlug || initialProduct || null,
+          attachmentName: selectedFile?.name || null,
+          attachmentBase64,
+        }),
       });
+      const result = await res.json().catch(() => null);
 
-      // If accessed via an alias domain before redirect, retry against canonical production endpoint
-      if (!res.ok && typeof window !== "undefined" && window.location.hostname !== "www.uniconleather.com") {
-        res = await fetch("https://www.uniconleather.com/api/inquiries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: requestBody,
-        });
-      }
-
-      const respData = await res.json().catch(() => null);
-
-      if (res.ok && respData?.emailSent) {
-        success = true;
-      } else {
-        console.warn("[BulkInquiryForm] Email dispatch warning or API error:", respData);
-
-        // Save to Supabase so the lead is still recorded in the database
-        const { error: sbError } = await supabase.from("inquiries").insert({
-          buyer_name: data.buyerName,
-          company_name: data.companyName,
-          business_email: data.businessEmail,
-          phone_or_whatsapp: data.phoneOrWhatsApp,
-          country: data.country,
-          company_website: data.companyWebsite || null,
-          product_category: data.productCategory || "Leather Goods",
-          required_quantity: data.requiredQuantity || "Standard MOQ",
-          target_price_range: data.targetPriceRange || null,
-          expected_delivery_date: data.expectedDeliveryDate || null,
-          customization_requirements: finalCustomization,
-          message: data.message || "",
-          inquiry_type: data.inquiryType || inquiryType || "bulk",
-          product_slug: data.productSlug || initialProduct || null,
-          status: "new",
-        });
-
-        if (sbError) {
-          console.error("[BulkInquiryForm] Supabase fallback insert error:", sbError);
-        }
-
-        if (res.ok || !sbError) {
-          success = true;
-        } else {
-          setSubmitError(
-            respData?.error || "Unable to reach email server directly. Please click below to send via WhatsApp or Email."
-          );
+      // The server already attempts both email and database storage.
+      // Never insert the same lead again from the browser.
+      if (res.ok && result?.success === true && (result.emailSent === true || result.dbSaved === true)) {
+        if (selectedFile && !result.emailSent) {
+          setSubmitError("Your inquiry was saved, but its attachment could not be emailed. Please use a direct contact option and attach the file manually.");
           setSavedDataForFallback(data);
+        } else {
+          success = true;
         }
+      } else {
+        setSubmitError("We could not confirm your inquiry was received. Please connect directly via WhatsApp or Email.");
+        setSavedDataForFallback(data);
       }
-    } catch (error: any) {
-      console.error("[BulkInquiryForm] Network error:", error);
-      setSubmitError(error?.message || "Network error. Please connect directly via WhatsApp or Email.");
+    } catch {
+      setSubmitError("Unable to confirm delivery. Please connect directly via WhatsApp or Email.");
       setSavedDataForFallback(data);
     }
 
@@ -202,6 +180,9 @@ function BulkInquiryFormFields({
 
       setSubmitSuccess(true);
       reset();
+      setSelectedFile(null);
+      setAttachedFileName(null);
+      setFileSizeWarning(null);
 
       if (onSuccess) {
         setTimeout(() => {
@@ -217,25 +198,17 @@ function BulkInquiryFormFields({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFileSizeWarning(null);
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setAttachedFileName(file.name);
-      // Convert files <= 4.5MB to base64 for direct email attachment via Resend
-      if (file.size <= 4.5 * 1024 * 1024) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = typeof reader.result === "string" ? reader.result : "";
-          const base64Content = result.includes(",") ? result.split(",")[1] : result;
-          setAttachedFileBase64(base64Content || null);
-        };
-        reader.readAsDataURL(file);
-      } else {
-        setAttachedFileBase64(null);
-        setFileSizeWarning(
-          "File exceeds 4.5 MB direct email attachment limit. Its filename is logged—please also paste a Google Drive / WeTransfer link above or email it when our export desk replies."
-        );
-      }
+    const file = e.target.files?.[0];
+    setSelectedFile(null);
+    setAttachedFileName(null);
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      setFileSizeWarning("File exceeds the 3 MB attachment limit. Please share it separately by email or paste an access-controlled file link after agreeing an NDA.");
+      e.target.value = "";
+      return;
     }
+    setSelectedFile(file);
+    setAttachedFileName(file.name);
   };
 
   if (submitSuccess) {
@@ -284,7 +257,7 @@ function BulkInquiryFormFields({
               Direct Connection Available
             </h3>
             <p className="text-xs sm:text-sm text-charcoal-600 font-light">
-              We encountered a temporary database sync issue ({submitError}). To ensure your inquiry reaches our senior export merchandiser without delay, click either option below:
+              {submitError} {selectedFile && "Please attach your reference file manually when contacting us."}
             </p>
           </div>
         </div>
@@ -626,10 +599,10 @@ function BulkInquiryFormFields({
             <UploadCloud className="w-8 h-8 text-cognac shrink-0" />
             <div>
               <span className="text-sm font-bold text-charcoal block">
-                Attach Tech Pack, Sketches or CAD Reference File (Optional · Max 4.5 MB)
+                Attach Tech Pack, Sketches or CAD Reference File (Optional · Max 3 MB)
               </span>
               <span className="text-xs text-charcoal-500">
-                Files up to 4.5 MB (.PDF, .PNG, .JPG, .ZIP, .AI) are attached directly to your RFQ dispatch under mutual NDA protection. For larger files, paste a Drive/WeTransfer link above.
+                Files up to 3 MB (.PDF, .PNG, .JPG, .ZIP, .AI) can be sent with your RFQ. For larger or confidential files, arrange secure sharing with our export desk after signing an NDA.
               </span>
             </div>
           </div>
@@ -646,9 +619,7 @@ function BulkInquiryFormFields({
         {attachedFileName && (
           <div className="mt-3 text-xs sm:text-sm text-cognac font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />{" "}
-            {attachedFileBase64
-              ? `Attached for Direct Export Desk Transmission: ${attachedFileName}`
-              : `Logged Reference File: ${attachedFileName}`}
+            {`Selected for export desk transmission: ${attachedFileName}`}
           </div>
         )}
         {fileSizeWarning && (

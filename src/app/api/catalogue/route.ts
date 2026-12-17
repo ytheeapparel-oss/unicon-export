@@ -16,9 +16,9 @@ export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
 
-    if (!data.fullName || !data.businessEmail || !data.companyName) {
+    if (!data || typeof data.fullName !== "string" || !data.fullName.trim() || typeof data.companyName !== "string" || !data.companyName.trim() || typeof data.businessEmail !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.businessEmail.trim()) || data.consent !== true) {
       return NextResponse.json(
-        { error: "Missing required fields: fullName, businessEmail, or companyName" },
+        { error: "Valid name, business email, company name and consent are required" },
         { status: 400, headers: CORS_HEADERS }
       );
     }
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
           dbSaved,
           emailSent,
           error: "Unable to process catalogue request at this moment.",
-          details: emailError || dbError,
+
         },
         { status: 500, headers: CORS_HEADERS }
       );
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
         success: true,
         dbSaved,
         emailSent,
-        ...(dbError ? { dbError } : {}),
+
         message: "Catalogue request processed",
       },
       { status: 201, headers: CORS_HEADERS }
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error("[API Catalogue] Server error:", err);
     return NextResponse.json(
-      { error: err?.message || "Internal server error" },
+      { error: "Unable to process catalogue request." },
       { status: 500, headers: CORS_HEADERS }
     );
   }
