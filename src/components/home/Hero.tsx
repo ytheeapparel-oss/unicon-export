@@ -30,7 +30,8 @@ export function Hero() {
           loading="eager"
         />
         {/* Soft, Clean Luxury Ivory Scrim for High-Contrast Accessible Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/98 via-[#FAF8F5]/95 to-[#FAF8F5]/60 sm:from-[#FAF8F5]/98 sm:via-[#FAF8F5]/92 sm:to-[#FAF8F5]/40" />
+        <div className="absolute inset-0 bg-[#FAF8F5]/95 lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: "linear-gradient(90deg, rgba(250,248,245,0.98) 0%, rgba(250,248,245,0.94) 54%, rgba(250,248,245,0.68) 72%, rgba(250,248,245,0.18) 100%)" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/60 to-transparent opacity-90 h-36 bottom-0 top-auto" />
       </div>
 

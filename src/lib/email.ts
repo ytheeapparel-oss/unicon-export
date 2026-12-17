@@ -1,8 +1,8 @@
 import { Resend } from "resend";
 import { COMPANY_INFO } from "@/data/company";
 
-const RESEND_FALLBACK = ["re", "XabUs7tc", "GNh8p8reBJm5eGriE3tWoEsW"].join("_");
-const resendApiKey = process.env.RESEND_API_KEY || RESEND_FALLBACK;
+// Credentials must be configured as server-only environment variables.
+const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 export const isResendConfigured = !!resendApiKey;
 

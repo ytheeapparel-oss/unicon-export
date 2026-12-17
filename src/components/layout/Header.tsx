@@ -67,7 +67,7 @@ export function Header() {
         )}
       >
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 xl:gap-y-3">
           {/* 1. Brand Logo */}
           <Link
             href="/"
@@ -83,7 +83,7 @@ export function Header() {
           </Link>
 
           {/* 2. Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1.5" aria-label="Main Navigation">
+          <nav className="hidden xl:flex order-last basis-full min-w-0 justify-center items-center gap-1 border-t border-charcoal/10 pt-3" aria-label="Main Navigation">
             {MAIN_NAV.map((item) => {
               const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
 
@@ -102,7 +102,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "px-2 2xl:px-2.5 py-1.5 text-[10.5px] 2xl:text-[11.5px] uppercase tracking-[0.14em] 2xl:tracking-[0.16em] font-medium transition-colors inline-flex items-center gap-1 rounded-none",
+                        "px-2 2xl:px-2.5 py-1.5 text-[10.5px] 2xl:text-[11.5px] uppercase tracking-[0.14em] 2xl:tracking-[0.16em] font-medium transition-colors inline-flex items-center gap-1 rounded-none whitespace-nowrap",
                         isActive || activeDropdown === item.label
                           ? "text-cognac font-bold"
                           : "text-charcoal/80 hover:text-cognac"
@@ -270,7 +270,7 @@ export function Header() {
           </nav>
 
           {/* 3. Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0 ml-auto">
             <Button
               href="/catalogue-request"
               variant="outline"
@@ -293,7 +293,7 @@ export function Header() {
 
           {/* 4. Mobile Menu Trigger */}
           <div className="flex xl:hidden items-center gap-2">
-            <div className="lg:hidden">
+            <div className="hidden sm:block lg:hidden">
               <InternationalRegionSelector />
             </div>
             <Button
@@ -318,7 +318,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-full bg-white border-b border-charcoal/20 shadow-2xl max-h-[85vh] overflow-y-auto z-50">
+        <div className="xl:hidden absolute inset-x-0 top-full bg-white border-b border-charcoal/20 shadow-2xl max-h-[85vh] overflow-y-auto z-50">
           <div className="px-6 pt-5 pb-10 space-y-4">
             {/* Top Contact Strip */}
             <div className="pb-3 mb-3 border-b border-charcoal/10 flex items-center justify-between">

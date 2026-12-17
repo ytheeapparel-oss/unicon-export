@@ -46,7 +46,7 @@ export function middleware(request: NextRequest) {
   const search = request.nextUrl.search || "";
 
   if (
-    host.includes("vercel.app") ||
+    (host.endsWith(".vercel.app") && process.env.VERCEL_ENV !== "preview") ||
     host === "uniconleather.com" ||
     host === "myunicon.com" ||
     host === "www.myunicon.com"
